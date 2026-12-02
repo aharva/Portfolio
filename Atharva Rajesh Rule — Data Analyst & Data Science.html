@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atharva Rajesh Rule — Data Analyst & Data Science</title>
+<meta name="description" content="Portfolio of Atharva Rajesh Rule: Data Analyst and Data Science. Python, SQL, Power BI, Excel and machine learning projects.">
+<style>
+:root{--bg:#0a0c10;--bg2:#10141b;--card:rgba(255,255,255,.04);--bd:rgba(255,255,255,.09);--tx:#e8ecf3;--mu:#8b95a7;--ac:#22d3ee;--ac2:#8b5cf6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6f8fb;--bg2:#eaeff6;--card:rgba(255,255,255,.7);--bd:rgba(10,20,40,.1);--tx:#0f172a;--mu:#53607a;--ac:#0891b2;--ac2:#6d28d9;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
+main,footer{position:relative;z-index:1}
+section{max-width:1100px;margin:auto;padding:96px 22px}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:0 0 8px;letter-spacing:-.02em}
+.eyebrow{color:var(--ac);font:600 .8rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.sub{color:var(--mu);margin:0 0 36px;max-width:620px}
+.grad{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:var(--card);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 .95rem inherit;font-family:inherit;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ac)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#loader.off{opacity:0;visibility:hidden}
+.ring{width:54px;height:54px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--ac);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;transition:.3s}
+nav.sc{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.nw{max-width:1100px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:-.03em}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:6px 12px;border-radius:8px;color:var(--mu);font-size:.92rem;transition:.2s}
+.links a:hover,.links a.act{color:var(--tx);background:var(--card)}
+.ib{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+#burger{display:none}
+@media(max-width:820px){#burger{display:grid}.links{position:fixed;top:calc(60px + env(safe-area-inset-top,0px));left:12px;right:12px;flex-direction:column;align-items:stretch;padding:12px;background:var(--bg2);border:1px solid var(--bd);border-radius:16px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s}.links.open{transform:none;opacity:1;visibility:visible}.links a{padding:12px}}
+/* hero */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(2.3rem,6.5vw,4.4rem);line-height:1.05;margin:0 0 14px;letter-spacing:-.04em}
+.role{font:600 .9rem ui-monospace,Menlo,Consolas,monospace;color:var(--mu);letter-spacing:.1em;margin-bottom:18px}
+.type{font-size:clamp(1.1rem,2.5vw,1.5rem);min-height:2em;color:var(--ac);font-weight:600}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--ac);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.intro{color:var(--mu);max-width:560px;margin:14px 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dash{padding:20px}
+.dash h3{margin:0 0 14px;font:600 .75rem ui-monospace,Menlo,Consolas,monospace;color:var(--mu);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.dash h3 i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:16px}
+.bars b{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(to top,var(--ac2),var(--ac));animation:gr 2.6s ease-in-out infinite alternate}
+@keyframes gr{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.bars b{transform-origin:bottom}
+.code{font:.8rem/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--mu);margin:0;white-space:pre-wrap}
+.code span{color:var(--ac)}
+/* about / edu */
+.about p{color:var(--mu);font-size:1.05rem;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.stat{padding:18px}.stat strong{display:block;font-size:1.5rem}.stat span{color:var(--mu);font-size:.85rem}
+.tl{position:relative;margin-left:10px;border-left:2px solid var(--bd);padding-left:28px;display:grid;gap:22px}
+.tl article{padding:22px;position:relative}
+.tl article::before{content:"";position:absolute;left:-37px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px var(--bg),0 0 16px var(--ac)}
+.tl h3{margin:0}.tl .m{color:var(--mu);font-size:.92rem}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.75rem;border:1px solid var(--bd);color:var(--ac);margin:4px 6px 0 0;background:var(--card)}
+/* skills */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--mu);cursor:pointer;font:inherit;font-size:.9rem;transition:.2s}
+.tabs button.on,.tabs button:hover{color:var(--tx);border-color:var(--ac)}
+.tabs button.on{background:color-mix(in srgb,var(--ac) 15%,transparent)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.sk{padding:18px;transition:.25s}.sk:hover{transform:translateY(-4px);border-color:var(--ac)}
+.sk .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font:700 .85rem ui-monospace,monospace;margin-bottom:10px}
+.sk b{display:block}.sk small{color:var(--mu)}
+/* projects */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.pc{overflow:hidden;cursor:pointer;transition:.3s;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;font:inherit}
+.pc:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 20px 50px -20px var(--ac)}
+.pv{height:130px;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 30%,var(--bg2)),color-mix(in srgb,var(--c2) 22%,var(--bg2)));position:relative}
+.pv svg{width:64px;height:64px;stroke:var(--tx);fill:none;stroke-width:1.5;opacity:.9;transition:.4s}
+.pc:hover .pv svg{transform:scale(1.15) rotate(-4deg)}
+.pb{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pb h3{margin:0;font-size:1.05rem;line-height:1.3}.pb p{margin:0;color:var(--mu);font-size:.92rem;flex:1}
+.cat{font:600 .7rem ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+.more{color:var(--ac);font-weight:600;font-size:.9rem}
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.fl select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font:inherit}
+.fl select option{background:var(--bg2);color:var(--tx)}
+dialog{background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:20px;padding:0;max-width:600px;width:calc(100% - 28px);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.md{padding:28px}.md h3{margin:4px 0 10px;font-size:1.4rem}.md h4{margin:18px 0 6px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}.flow i{color:var(--ac);font-style:normal}
+.x{float:right}
+/* ach */
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.ac{padding:26px;transition:.3s}.ac:hover{transform:translateY(-5px);border-color:var(--ac)}
+.ac svg{width:34px;height:34px;stroke:var(--ac);fill:none;stroke-width:1.6}.ac h3{margin:12px 0 4px}.ac p{margin:0;color:var(--mu);font-size:.92rem}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.3fr;gap:28px}@media(max-width:820px){.cg{grid-template-columns:1fr}}
+form{padding:26px;display:grid;gap:14px}
+label{font-size:.85rem;color:var(--mu);display:grid;gap:6px}
+input,textarea{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px;color:var(--tx);font:inherit;width:100%}
+.cl{display:grid;gap:12px;align-content:start}.cl a{padding:16px 18px;display:flex;gap:12px;align-items:center;transition:.25s}.cl a:hover{border-color:var(--ac)}
+footer{border-top:1px solid var(--bd);padding:28px 22px;text-align:center;color:var(--mu);font-size:.9rem}
+footer .row{justify-content:center;margin-bottom:12px}
+#top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;opacity:0;visibility:hidden;transition:.3s}#top.on{opacity:1;visibility:visible}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--bg2);border:1px solid var(--ac);padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:120;max-width:90%;font-size:.9rem;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ring" role="status" aria-label="Loading"></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<nav id="nav"><div class="nw">
+<a href="#home" class="logo">AR<span class="grad">.</span>Rule</a>
+<div class="links" id="links">
+<a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+</div>
+<div class="row" style="gap:8px">
+<button class="ib" id="theme" aria-label="Toggle theme" title="Toggle theme">◐</button>
+<button class="ib" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></div></nav>
+
+<main>
+<section id="home"><div class="hero">
+<div>
+<div class="role">DATA ANALYST | DATA SCIENCE</div>
+<h1>ATHARVA<br><span class="grad">RAJESH RULE</span></h1>
+<div class="type"><span id="tw"></span><span class="cur"></span></div>
+<p class="intro">Fourth-year Electronics &amp; Telecommunication Engineering student who turns raw data into clear insights, using Python, SQL, Excel and Power BI. <em>Transforming Data into Insights, Ideas into Solutions.</em></p>
+<div class="row">
+<a class="btn p" href="#projects">View My Projects →</a>
+<button class="btn" id="resume">⬇ Download Resume</button>
+<a class="btn" href="#contact">Contact Me</a>
+</div>
+<div class="row" style="margin-top:22px">
+<a class="ib" id="gh" href="#" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.1c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+<a class="ib" id="li" href="https://www.linkedin.com/in/atharva-rule-63756036b/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+</div>
+</div>
+<div class="glass dash rv" aria-hidden="true">
+<h3><span>insights.ipynb</span><i></i></h3>
+<div class="bars"><b style="height:40%;animation-delay:0s"></b><b style="height:70%;animation-delay:.3s"></b><b style="height:55%;animation-delay:.6s"></b><b style="height:90%;animation-delay:.9s"></b><b style="height:65%;animation-delay:1.2s"></b><b style="height:80%;animation-delay:1.5s"></b><b style="height:50%;animation-delay:1.8s"></b></div>
+<pre class="code"><span>import</span> pandas <span>as</span> pd
+df = pd.read_sql(query, conn)
+df.groupby(<span>"segment"</span>).agg(...)
+<span># → actionable insight</span></pre>
+</div>
+</div></section>
+
+<section id="about" class="about rv">
+<div class="eyebrow">01 / About</div><h2>About <span class="grad">Me</span></h2>
+<p>I am a fourth-year Electronics and Telecommunication Engineering student with a strong interest in Data Analytics and Data Science. I enjoy working with Python, SQL, Excel, and Power BI to explore datasets, uncover meaningful patterns, and turn raw information into actionable insights.</p>
+<p>Through practical projects, I have explored data analysis, database management, dashboard development, and machine learning applications. I am continuously expanding my technical knowledge and look forward to solving real-world problems through data-driven approaches.</p>
+<div class="stats">
+<div class="glass stat"><strong>5</strong><span>Featured projects</span></div>
+<div class="glass stat"><strong>4th Year</strong><span>B.Tech EXTC</span></div>
+<div class="glass stat"><strong>Python · SQL</strong><span>Core languages</span></div>
+<div class="glass stat"><strong>Power BI</strong><span>Dashboards &amp; DAX</span></div>
+</div></section>
+
+<section id="education" class="rv">
+<div class="eyebrow">02 / Education</div><h2>Academic <span class="grad">Journey</span></h2><p class="sub">My educational path so far.</p>
+<div class="tl">
+<article class="glass"><h3>Bachelor of Technology (B.Tech)</h3><div class="m">Electronics &amp; Telecommunication Engineering (EXTC) · Fourth Year · Present</div><p style="margin:8px 0 0">Shah and Anchor Kutchhi Engineering College, Mumbai</p><span class="tag">CGPA 7.2</span></article>
+<article class="glass"><h3>Higher Secondary — Science (PCM)</h3><div class="m">Physics, Chemistry &amp; Mathematics</div><p style="margin:8px 0 0">SIES College of Science and Commerce</p><span class="tag">60.5%</span></article>
+<article class="glass"><h3>Secondary Education</h3><div class="m">SIES (Dr. A.P.J. Abdul Kalam Memorial) High School</div><p style="margin:8px 0 0">Plot No. 28/29, Rifle Range, Ghatkopar West, Mumbai, Maharashtra – 400086, India</p></article>
+</div></section>
+
+<section id="skills" class="rv">
+<div class="eyebrow">03 / Skills</div><h2>Technical <span class="grad">Skills</span></h2><p class="sub">Tools and concepts I work with, grouped by area.</p>
+<div class="tabs" id="stabs"></div><div class="sg" id="sg"></div></section>
+
+<section id="projects" class="rv">
+<div class="eyebrow">04 / Projects</div><h2>Featured <span class="grad">Projects</span></h2><p class="sub">Select any project to see its details.</p>
+<div class="fl"><label>Category<select id="fc"></select></label><label>Technology<select id="ft"></select></label></div>
+<div class="pg" id="pg"></div></section>
+
+<section id="achievements" class="rv">
+<div class="eyebrow">05 / Achievements</div><h2>Achievements &amp; <span class="grad">Activities</span></h2><p class="sub">Teamwork and discipline beyond academics.</p>
+<div class="ag">
+<div class="glass ac"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>Cricket Winner</h3><p>Vidyalankar Polytechnic A2 Zone</p></div>
+<div class="glass ac"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>Cricket Winner</h3><p>State Zone</p></div>
+</div></section>
+
+<section id="contact" class="rv">
+<div class="eyebrow">06 / Contact</div><h2>Let’s <span class="grad">Connect</span></h2><p class="sub">Send a message and your email app will open with it ready to send.</p>
+<div class="cg">
+<div class="cl">
+<a class="glass" href="https://www.linkedin.com/in/atharva-rule-63756036b/" target="_blank" rel="noopener">in&nbsp; LinkedIn — Atharva Rule</a>
+<a class="glass" id="gh2" href="#">⌥&nbsp; GitHub</a>
+</div>
+<form class="glass" id="cf">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Subject<input name="subject" required></label>
+<label>Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn p" type="submit">Send Message</button>
+</form></div></section>
+</main>
+
+<footer>
+<div class="row"><a class="ib" id="gh3" href="#" aria-label="GitHub">GH</a><a class="ib" href="https://www.linkedin.com/in/atharva-rule-63756036b/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a></div>
+© <span id="yr"></span> Atharva Rajesh Rule · Data Analyst
+</footer>
+
+<button class="ib glass" id="top" aria-label="Back to top">↑</button>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT ME ===== */
+const CONFIG={
+  github:"",              // e.g. "https://github.com/your-username"
+  email:"",               // your email for the contact form
+  resume:"assets/resume.pdf"
+};
+const PROJECTS=[
+{t:"Customer Behavior Analysis",cat:"Data Analytics",c:["#22d3ee","#0ea5e9"],repo:"",tech:["Python","Pandas","NumPy","MySQL","Power BI","DAX"],d:"An end-to-end customer behavior analysis focused on understanding purchasing patterns and extracting actionable insights.",flow:["Data cleaning","Exploratory Data Analysis","MySQL","Power BI Dashboard","Business Insights"],i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+{t:"Hospital Management System",cat:"Web & Database",c:["#8b5cf6","#6366f1"],repo:"",tech:["PHP","MySQL","XAMPP","HTML","CSS"],d:"A database-driven hospital management system designed to manage hospital operations and organize patient-related information.",i:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/>'},
+{t:"Titanic Exploratory Data Analysis",cat:"Data Analytics",c:["#38bdf8","#818cf8"],repo:"",tech:["Python","Pandas","NumPy","Matplotlib","Data Visualization"],d:"An exploratory data analysis project examining passenger information, survival patterns, and relationships between variables.",i:'<path d="M3 17l5-6 4 4 8-9"/><path d="M3 21h18"/>'},
+{t:"AI-Based Customer Feedback Analysis & Automated Response System",cat:"AI / Machine Learning",c:["#a78bfa","#22d3ee"],repo:"",tech:["Python","FastAPI","Next.js","SQLite","Groq AI","Sentiment Analysis"],d:"An AI-powered feedback analysis platform that classifies customer reviews, identifies sentiment and severity, and assists in generating automated responses.",i:'<path d="M21 12a8 8 0 0 1-11.5 7.200L4 21l1.800-5.500A8 8 0 1 1 21 12z"/>'},
+{t:"AI-Based Low-Cost Smart Diabetic Foot Screening System",cat:"AI / Machine Learning",c:["#06b6d4","#8b5cf6"],repo:"",tech:["Python","Deep Learning","Computer Vision","ResNet18","Raspberry Pi 5","Thermal Image Processing","RGB Image Processing"],d:"An AI-based screening solution using thermal and RGB images to identify potential diabetic foot risks. The system aims to classify foot conditions into Healthy, At Risk, and Ulcer Detected categories.",i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>'}
+];
+const SKILLS={
+"Programming":["Python","SQL"],
+"Analytics & Visualization":["Microsoft Excel","Power BI","Pandas","NumPy","Matplotlib"],
+"Data Science & ML":["Exploratory Data Analysis","Data Cleaning","Data Visualization","Statistical Analysis","Machine Learning Fundamentals","Predictive Analytics","Data Preprocessing"]
+};
+/* ===== APP ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),3200)}
+addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("off"),500));
+$("#yr").textContent=new Date().getFullYear();
+/* theme */
+const root=document.documentElement;
+try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
+$("#theme").onclick=()=>{const n=root.dataset.theme==="light"?"dark":"light";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+/* nav */
+const links=$("#links"),bg=$("#burger");
+bg.onclick=()=>{const o=links.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
+links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");bg.setAttribute("aria-expanded",false)}});
+addEventListener("scroll",()=>{$("#nav").classList.toggle("sc",scrollY>20);$("#top").classList.toggle("on",scrollY>600)},{passive:true});
+$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$("#links a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+$$("section").forEach(s=>so.observe(s));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{threshold:.08});
+$$(".rv").forEach(r=>ro.observe(r));
+/* typing */
+const roles=["Data Analyst","Data Science","Python & SQL Developer","Power BI Storyteller","Turning Data Into Meaningful Decisions."];
+let ri=0,ci=0,del=false;
+(function tick(){const w=roles[ri],el=$("#tw");el.textContent=w.slice(0,ci);
+if(!del&&ci<w.length){ci++;setTimeout(tick,70)}else if(!del){del=true;setTimeout(tick,1500)}else if(ci>0){ci--;setTimeout(tick,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(tick,300)}})();
+/* social */
+function wire(id,url,label){const a=$(id);if(CONFIG.github){a.href=CONFIG.github;a.target="_blank";a.rel="noopener"}else a.onclick=e=>{e.preventDefault();toast("GitHub link not set yet — add it in CONFIG.github")}}
+["#gh","#gh2","#gh3"].forEach(i=>wire(i));
+/* resume */
+$("#resume").onclick=async()=>{try{const r=await fetch(CONFIG.resume,{method:"HEAD"});if(!r.ok)throw 0;const a=document.createElement("a");a.href=CONFIG.resume;a.download="Atharva_Rule_Resume.pdf";a.click()}catch(e){toast("Resume not found. Place your PDF at "+CONFIG.resume)}};
+/* skills */
+const tabs=$("#stabs"),sg=$("#sg");
+function showSkills(k){$$("#stabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+sg.innerHTML=(k==="All"?Object.entries(SKILLS).flatMap(([c,a])=>a.map(s=>[s,c])):SKILLS[k].map(s=>[s,k])).map(([s,c])=>`<div class="glass sk"><div class="ic">${s.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</div><b>${s}</b><small>${c}</small></div>`).join("")}
+["All",...Object.keys(SKILLS)].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.dataset.k=k;b.onclick=()=>showSkills(k);tabs.append(b)});
+showSkills("All");
+/* projects */
+const cats=[...new Set(PROJECTS.map(p=>p.cat))],techs=[...new Set(PROJECTS.flatMap(p=>p.tech))].sort();
+$("#fc").innerHTML='<option value="">All</option>'+cats.map(c=>`<option>${c}</option>`).join("");
+$("#ft").innerHTML='<option value="">All</option>'+techs.map(c=>`<option>${c}</option>`).join("");
+function render(){const c=$("#fc").value,t=$("#ft").value;
+const l=PROJECTS.map((p,i)=>[p,i]).filter(([p])=>(!c||p.cat===c)&&(!t||p.tech.includes(t)));
+$("#pg").innerHTML=l.length?l.map(([p,i])=>`<button class="glass pc" data-i="${i}"><div class="pv" style="--c1:${p.c[0]};--c2:${p.c[1]}"><svg viewBox="0 0 24 24">${p.i}</svg></div><div class="pb"><span class="cat">${p.cat}</span><h3>${p.t}</h3><p>${p.d}</p><div>${p.tech.slice(0,4).map(x=>`<span class="tag">${x}</span>`).join("")}</div><span class="more">View Project →</span></div></button>`).join(""):'<p class="sub">No projects match these filters.</p>'}
+$("#fc").onchange=$("#ft").onchange=render;render();
+const dlg=$("#dlg");
+$("#pg").onclick=e=>{const b=e.target.closest(".pc");if(!b)return;const p=PROJECTS[b.dataset.i];
+dlg.innerHTML=`<div class="md"><button class="ib x" id="cx" aria-label="Close">✕</button><span class="cat">${p.cat}</span><h3>${p.t}</h3><p style="color:var(--mu)">${p.d}</p>${p.flow?`<h4>Workflow</h4><div class="flow">${p.flow.map(f=>`<span class="tag">${f}</span>`).join("<i>→</i>")}</div>`:""}<h4>Technologies</h4><div>${p.tech.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="row" style="margin-top:22px"><button class="btn p" id="rp">View on GitHub ↗</button></div></div>`;
+dlg.showModal();$("#cx").onclick=()=>dlg.close();
+$("#rp").onclick=()=>p.repo?window.open(p.repo,"_blank","noopener"):toast("Repository link not added yet — set repo in PROJECTS")};
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+/* contact (mailto fallback) */
+$("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+if(!CONFIG.email){toast("Set CONFIG.email to enable sending");return}
+location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(f.get("subject"))}&body=${encodeURIComponent(f.get("message")+"\n\n— "+f.get("name")+" ("+f.get("email")+")")}`};
+/* background particles */
+(function(){const c=$("#bg"),x=c.getContext("2d");let w,h,P=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=Array.from({length:Math.min(55,w/20|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+rs();addEventListener("resize",rs);
+if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(function d(){x.clearRect(0,0,w,h);const col=getComputedStyle(root).getPropertyValue("--ac").trim()||"#22d3ee";x.fillStyle=col;x.strokeStyle=col;
+P.forEach((p,i)=>{p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h;x.globalAlpha=.8;x.beginPath();x.arc(p.x,p.y,1.5,0,7);x.fill();
+for(let j=i+1;j<P.length;j++){const q=P[j],dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd<130){x.globalAlpha=.15*(1-dd/130);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+requestAnimationFrame(d)})()})();
+</script>
+</body>
+</html>
